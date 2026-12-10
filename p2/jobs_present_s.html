@@ -806,6 +806,15 @@
         gameInProgress = false;
         document.getElementById("scoreText").textContent = `${score} / ${questions.length}`;
         showScreen("summary");
+        if (window.RevisionCheckin) {
+          window.RevisionCheckin.render({
+            unitId: "p2-jobs-present-s",
+            grade: "P.2",
+            unitTitle: "Jobs & Present Tense (+s / +es)",
+            score: score,
+            total: questions.length
+          });
+        }
         spawnConfetti();
       }
     }
@@ -823,5 +832,6 @@
       }
     }
   </script>
+  <script src="../checkin.js"></script>
 </body>
 </html>

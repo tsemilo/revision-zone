@@ -76,6 +76,7 @@
     }
 
     .unit-card {
+      position: relative;
       background: var(--card);
       border-radius: 24px;
       padding: 22px;
@@ -87,6 +88,43 @@
       transition: transform 0.15s ease;
     }
     .unit-card:hover { transform: translateY(-3px); }
+    .unit-card.stamped .card-top { padding-right: 58px; }
+    .card-stamp {
+      position: absolute;
+      top: -16px;
+      right: -12px;
+      transform: rotate(12deg);
+      pointer-events: none;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
+      z-index: 2;
+    }
+    .student-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 0;
+      flex-wrap: wrap;
+    }
+    .student-pill {
+      background: #fff;
+      border: 2px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .switch-btn {
+      background: transparent;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
 
     .card-top {
       display: flex;
@@ -149,6 +187,7 @@
     }
     .play-link:hover { opacity: 0.94; }
 
+    .hidden { display: none !important; }
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -167,6 +206,7 @@
     <header>
       <h1>📚 Revision Zone</h1>
       <p>Read the quick notes first, then play the 5-question game!</p>
+      <div class="student-bar hidden" id="studentBar"></div>
     </header>
 
     <div class="tabs">
@@ -178,6 +218,7 @@
     <div class="grid" id="cardsGrid"></div>
   </div>
 
+  <script src="./checkin.js"></script>
   <script>
     const FALLBACK_UNITS = [
       {
@@ -240,12 +281,23 @@
         return;
       }
 
+      const state = window.RevisionCheckin ? window.RevisionCheckin.loadState() : { profile: null, completed: {} };
+      const profile = state.profile;
+      const completed = state.completed || {};
+
       grid.innerHTML = items.map(u => {
         const gradeCls = u.grade === "P.2" ? "grade-P2" : "grade-P6";
         const tagsHtml = (u.tags || []).map(t => `<span class="tag">#${t}</span>`).join("");
         const tipsHtml = (u.mistakes || []).map(m => `• ${m.tip}`).join("<br>");
+        const rec = completed[u.id];
+        const isStamped = Boolean(rec && (!profile || profile.grade === u.grade) && rec.grade === u.grade);
+        const stampColor = u.grade === "P.2" ? "#D9483B" : "#1E6F7D";
+        const stampHtml = isStamped && window.RevisionCheckin
+          ? `<div class="card-stamp">${window.RevisionCheckin.buildStampSvg(stampColor)}</div>`
+          : "";
         return `
-          <article class="unit-card">
+          <article class="unit-card ${isStamped ? "stamped" : ""}">
+            ${stampHtml}
             <div>
               <div class="card-top">
                 <span class="grade-pill ${gradeCls}">${u.grade}</span>
@@ -261,6 +313,29 @@
       }).join("");
     }
 
+    function renderStudentBar() {
+      const bar = document.getElementById("studentBar");
+      if (!bar || !window.RevisionCheckin) return;
+      const state = window.RevisionCheckin.loadState();
+      if (!state.profile) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      const noStr = state.profile.classNo ? ` · No.${state.profile.classNo}` : "";
+      bar.innerHTML = `
+        <span class="student-pill">👋 Hi, ${state.profile.name} (${state.profile.className}${noStr})</span>
+        <button class="switch-btn" onclick="switchStudent()">切換學生</button>
+      `;
+    }
+
+    function switchStudent() {
+      if (!window.RevisionCheckin) return;
+      window.RevisionCheckin.saveState({ profile: null, completed: {} });
+      renderStudentBar();
+      filterGrade("ALL");
+    }
+
     async function loadUnits() {
       try {
         const res = await fetch("./quizzes.json", { cache: "no-store" });
@@ -269,7 +344,13 @@
       } catch (err) {
         unitsData = FALLBACK_UNITS;
       }
-      renderCards();
+      renderStudentBar();
+      const state = window.RevisionCheckin ? window.RevisionCheckin.loadState() : { profile: null };
+      if (state.profile && (state.profile.grade === "P.2" || state.profile.grade === "P.6")) {
+        filterGrade(state.profile.grade);
+      } else {
+        renderCards();
+      }
     }
 
     loadUnits();

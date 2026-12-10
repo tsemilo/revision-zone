@@ -844,6 +844,15 @@
         gameInProgress = false;
         document.getElementById("scoreText").textContent = `${score} / ${questions.length}`;
         showScreen("summary");
+        if (window.RevisionCheckin) {
+          window.RevisionCheckin.render({
+            unitId: "p2-singular-verbs",
+            grade: "P.2",
+            unitTitle: "Singular Verbs (+s / +es / +ies)",
+            score: score,
+            total: questions.length
+          });
+        }
         spawnConfetti();
       }
     }
@@ -861,5 +870,6 @@
       }
     }
   </script>
+  <script src="../checkin.js"></script>
 </body>
 </html>

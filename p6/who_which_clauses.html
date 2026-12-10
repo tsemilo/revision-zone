@@ -1009,6 +1009,15 @@
       const score = results.filter(Boolean).length;
       document.getElementById("scoreText").textContent = `${score} / ${activeQuiz.length}`;
       showScreen("summary");
+      if (window.RevisionCheckin) {
+        window.RevisionCheckin.render({
+          unitId: "p6-who-which-clauses",
+          grade: "P.6",
+          unitTitle: "Relative pronouns: who & which",
+          score: score,
+          total: activeQuiz.length
+        });
+      }
       if (score >= 4) launchConfetti();
     }
 
@@ -1026,5 +1035,6 @@
       }
     }
   </script>
+  <script src="../checkin.js"></script>
 </body>
 </html>
