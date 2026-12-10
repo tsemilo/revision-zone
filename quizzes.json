@@ -1,0 +1,26 @@
+[
+  {
+    "id": "p2-singular-verbs",
+    "grade": "P.2",
+    "unit": "Singular Verbs (+s / +es / +ies)",
+    "date": "2026-12-09",
+    "file": "p2/singular_verbs_s_es_ies.html",
+    "tags": ["+s / +es / +ies", "y ➔ ies", "play ➔ plays"],
+    "mistakes": [
+      { "tip": "o / s / x / ch / sh 結尾要加 -es！" },
+      { "tip": "子音 + y 要去 y 加 -ies；但母音 + y（如 play）直接加 -s！" }
+    ]
+  },
+  {
+    "id": "p2-jobs-present-s",
+    "grade": "P.2",
+    "unit": "Jobs & Present Tense (+s / +es)",
+    "date": "2026-12-08",
+    "file": "p2/jobs_present_s.html",
+    "tags": ["I/You/We/They", "He/She/It", "+s / +es"],
+    "mistakes": [
+      { "tip": "I / You / We / They 後面動詞保持原形，不用加 s！" },
+      { "tip": "He / She / It（或 1 個人）後面動詞要加 -s 或 -es！" }
+    ]
+  }
+]

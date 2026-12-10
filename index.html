@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Revision Zone | Miss Tse's English</title>
+  <style>
+    :root {
+      --bg: #FFF9F2;
+      --card: #FFFFFF;
+      --ink: #2E3440;
+      --muted: #64748B;
+      --p2: #F4A896;
+      --p6: #9EC5CB;
+      --yellow: #FDE08D;
+      --shadow: 0 10px 26px rgba(46, 52, 64, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Nunito", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #FFF7EC 0%, #F4FAFC 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 32px 20px 48px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 3px solid #E2E8F0;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active[data-grade="ALL"] { background: var(--yellow); border-color: #E5B43B; }
+    .tab-btn.active[data-grade="P.2"] { background: var(--p2); border-color: #DF826D; color: #fff; }
+    .tab-btn.active[data-grade="P.6"] { background: var(--p6); border-color: #6EA4AE; color: #122F36; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .unit-card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 3px solid #F1E7DC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+    .unit-card:hover { transform: translateY(-3px); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .grade-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .grade-P2 { background: #FFE6DF; color: #B8422B; }
+    .grade-P6 { background: #E1F2F5; color: #205B66; }
+
+    .date-text { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+
+    .unit-title {
+      font-size: 1.3rem;
+      font-weight: 900;
+      margin: 0 0 10px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tag {
+      background: #F4F6F9;
+      color: #475569;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .mistake-preview {
+      background: #FFF9F0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: #5B4A38;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .play-link {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, #FF8A65, #F06292);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+    .play-link:hover { opacity: 0.94; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: #fff;
+      border-radius: 22px;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 1.15rem;
+      border: 2px dashed #CBD5E1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 Revision Zone</h1>
+      <p>Read the quick notes first, then play the 5-question game!</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-grade="ALL" onclick="filterGrade('ALL')">All</button>
+      <button class="tab-btn" data-grade="P.2" onclick="filterGrade('P.2')">P.2 (2B)</button>
+      <button class="tab-btn" data-grade="P.6" onclick="filterGrade('P.6')">P.6 (6D)</button>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+  </div>
+
+  <script>
+    const FALLBACK_UNITS = [
+      {
+        id: "p2-singular-verbs",
+        grade: "P.2",
+        unit: "Singular Verbs (+s / +es / +ies)",
+        date: "2026-12-09",
+        file: "p2/singular_verbs_s_es_ies.html",
+        tags: ["+s / +es / +ies", "y ➔ ies", "play ➔ plays"],
+        mistakes: [
+          { tip: "o / s / x / ch / sh 結尾要加 -es！" },
+          { tip: "子音 + y 要去 y 加 -ies；但母音 + y（如 play）直接加 -s！" }
+        ]
+      },
+      {
+        id: "p2-jobs-present-s",
+        grade: "P.2",
+        unit: "Jobs & Present Tense (+s / +es)",
+        date: "2026-12-08",
+        file: "p2/jobs_present_s.html",
+        tags: ["I/You/We/They", "He/She/It", "+s / +es"],
+        mistakes: [
+          { tip: "I / You / We / They 後面動詞保持原形，不用加 s！" },
+          { "tip": "He / She / It（或 1 個人）後面動詞要加 -s 或 -es！" }
+        ]
+      }
+    ];
+
+    let unitsData = [];
+    let activeGrade = "ALL";
+
+    function filterGrade(grade) {
+      activeGrade = grade;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.grade === grade);
+      });
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const items = activeGrade === "ALL"
+        ? unitsData
+        : unitsData.filter(u => u.grade === activeGrade);
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No revision units here yet! ✨<br><small>More units will be added after class.</small></div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(u => {
+        const gradeCls = u.grade === "P.2" ? "grade-P2" : "grade-P6";
+        const tagsHtml = (u.tags || []).map(t => `<span class="tag">#${t}</span>`).join("");
+        const tipsHtml = (u.mistakes || []).map(m => `• ${m.tip}`).join("<br>");
+        return `
+          <article class="unit-card">
+            <div>
+              <div class="card-top">
+                <span class="grade-pill ${gradeCls}">${u.grade}</span>
+                <span class="date-text">${u.date || ""}</span>
+              </div>
+              <h2 class="unit-title">${u.unit}</h2>
+              <div class="tags">${tagsHtml}</div>
+              <div class="mistake-preview">${tipsHtml}</div>
+            </div>
+            <a class="play-link" href="${u.file}">📖 Review Notes + 🎮 Play Quiz ➔</a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadUnits() {
+      try {
+        const res = await fetch("./quizzes.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to fetch quizzes.json");
+        unitsData = await res.json();
+      } catch (err) {
+        unitsData = FALLBACK_UNITS;
+      }
+      renderCards();
+    }
+
+    loadUnits();
+  </script>
+</body>
+</html>

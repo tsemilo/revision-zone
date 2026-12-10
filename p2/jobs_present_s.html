@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=409cdc4f-2c79-4320-9350-5c53c705bc9f
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P.2 Follow-up: Jobs &amp; He / She / It (+s / +es)</title>
+  <style>
+    :root {
+      --bg-cream: #FFF9F2;
+      --card-white: #FFFFFF;
+      --pastel-peach: #F4A896;
+      --pastel-blue: #9EC5CB;
+      --pastel-mint: #A8D8B9;
+      --pastel-yellow: #FDE08D;
+      --pastel-lav: #A89BC9;
+      --ink: #2E3440;
+      --muted: #5E6778;
+      --red: #E53935;
+      --red-bg: #FFEBEE;
+      --green: #1E8E3E;
+      --green-bg: #E6F4EA;
+      --shadow: 0 10px 28px rgba(46, 52, 64, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Comic Sans MS", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top left, #FFF3E4, var(--bg-cream) 55%, #EEF7FA);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 20px 28px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+    .badge-grade { background: var(--pastel-yellow); color: var(--ink); }
+    .badge-topic { background: var(--pastel-blue); color: #16323A; }
+
+    .nav-btn {
+      background: #fff;
+      border: 2px solid #DCE3EC;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--card-white);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 4px solid #F3E4D3;
+      padding: 28px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== SCREEN 1: RECAP SLIDE ===== */
+    .slide-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .slide-header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .slide-header p {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .teams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .teams-grid { grid-template-columns: 1fr; }
+    }
+
+    .team-card {
+      border-radius: 22px;
+      padding: 20px 22px;
+      border: 3px solid transparent;
+    }
+    .team-no-s {
+      background: #F2FAFC;
+      border-color: var(--pastel-blue);
+    }
+    .team-yes-s {
+      background: #FFF4EF;
+      border-color: var(--pastel-peach);
+    }
+
+    .team-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .team-pill {
+      font-size: 1.35rem;
+      font-weight: 900;
+      padding: 8px 18px;
+      border-radius: 14px;
+      color: #fff;
+      letter-spacing: 0.4px;
+    }
+    .team-no-s .team-pill { background: #3C7A89; }
+    .team-yes-s .team-pill { background: #E06D53; }
+
+    .team-rule {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .pronouns-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pronoun-chip {
+      background: #fff;
+      border: 2.5px solid #D5E2E6;
+      border-radius: 14px;
+      padding: 6px 16px;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+    .team-yes-s .pronoun-chip { border-color: #F4C3B6; }
+
+    .contrast-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      border: 2px solid #EEF1F6;
+    }
+    .contrast-box:last-child { margin-bottom: 0; }
+
+    .ex-wrong {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--red);
+      background: var(--red-bg);
+      padding: 6px 12px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .ex-right {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--green-bg);
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: block;
+    }
+    .hl-s {
+      color: var(--green);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      font-weight: 900;
+    }
+    .hl-bad {
+      text-decoration: line-through;
+      text-decoration-thickness: 3px;
+    }
+
+    .tip-banner {
+      background: #FFF9DC;
+      border: 2.5px dashed #E8B931;
+      border-radius: 16px;
+      padding: 12px 18px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .cta-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #FF8A65, #F06292);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 38px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(240, 98, 146, 0.30);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(240, 98, 146, 0.36);
+    }
+
+    /* ===== SCREEN 2: MINI-GAME ===== */
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .progress-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #EAEFF5;
+      color: var(--muted);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .dot.active { background: var(--pastel-yellow); color: var(--ink); transform: scale(1.1); border: 2.5px solid #E5A93B; }
+    .dot.done { background: var(--pastel-mint); color: #164A2B; }
+
+    .q-type-tag {
+      background: #EDE7F6;
+      color: #4A3B78;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .question-box {
+      background: #FAFBFD;
+      border: 3px solid #E4ECF5;
+      border-radius: 22px;
+      padding: 28px 26px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .q-prompt-zh {
+      font-size: 1.15rem;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .q-sentence {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .blank-slot {
+      display: inline-block;
+      min-width: 135px;
+      border-bottom: 4px dashed #FF8A65;
+      color: #E06D53;
+      padding: 0 10px;
+      margin: 0 4px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .opt-btn {
+      background: #fff;
+      border: 3.5px solid #D6E1EC;
+      border-radius: 20px;
+      padding: 18px 20px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--pastel-blue);
+      background: #F4FAFC;
+      transform: translateY(-2px);
+    }
+    .opt-btn.selected {
+      border-color: #5C85D6;
+      background: #EEF4FF;
+    }
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
+      color: #135E29;
+    }
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-bg);
+      color: #9E1C1C;
+    }
+
+    .bug-words {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .bug-word-btn {
+      background: #fff;
+      border: 3px solid #D6E1EC;
+      border-radius: 16px;
+      padding: 12px 22px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .bug-word-btn:hover:not(:disabled) {
+      border-color: #FF8A65;
+      background: #FFF5F0;
+      transform: translateY(-2px);
+    }
+    .bug-word-btn.selected { border-color: #5C85D6; background: #EEF4FF; }
+    .bug-word-btn.correct { border-color: var(--green); background: var(--green-bg); color: #135E29; }
+    .bug-word-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #9E1C1C; }
+
+    .feedback-box {
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .feedback-box.ok { background: var(--green-bg); border: 2.5px solid var(--green); color: #135E29; }
+    .feedback-box.oops { background: #FFF3E0; border: 2.5px solid #FB8C00; color: #8A4500; }
+
+    .teacher-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-secondary {
+      background: #EEF2F7;
+      border: 2px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-reveal {
+      background: #4C8BF5;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-next {
+      background: #2E9E5B;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 30px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* ===== SCREEN 3: SUMMARY ===== */
+    .summary-screen {
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .trophy { font-size: 4rem; margin-bottom: 8px; }
+    .summary-screen h2 { font-size: 2.2rem; margin: 0 0 10px; font-weight: 900; }
+    .mantra-card {
+      background: #FFF9DC;
+      border: 3px solid #F6C344;
+      border-radius: 22px;
+      padding: 20px 24px;
+      max-width: 720px;
+      margin: 18px auto 26px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.6;
+    }
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Confetti burst */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      pointer-events: none;
+      animation: fall 1.6s linear forwards;
+      z-index: 999;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="badge-group">
+      <span class="badge badge-grade">P.2 (2B)</span>
+      <span class="badge badge-topic">Unit: Jobs &amp; Present Tense (+s / +es)</span>
+    </div>
+    <div class="badge-group">
+      <button class="nav-btn" id="btnBackToSlide" onclick="showScreen('slide')">📖 Read Tips</button>
+      <a class='nav-btn' href='/'>🏠 Revision Zone</a>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: ONE-PAGE RECAP SLIDE -->
+  <section class="stage" id="screen-slide">
+    <div class="slide-header">
+      <h1>✨ Verb Magic: Do We Add <span style="color:#E06D53;">-s / -es</span>?</h1>
+      <p>先看主角是誰！只要記住這兩隊魔法規則就不會錯 👇</p>
+    </div>
+
+    <div class="teams-grid">
+      <!-- NO -S TEAM -->
+      <div class="team-card team-no-s">
+        <div class="team-title">
+          <span class="team-pill">I / You / We / They</span>
+          <span class="team-rule">動詞保持原形！</span>
+        </div>
+        <div class="contrast-box">
+          <div class="ex-wrong">✗ I <span class="hl-bad">puts</span> out fires.</div>
+          <div class="ex-right">✓ I <span class="hl-s">put</span> out fires.</div>
+        </div>
+        <div class="contrast-box">
+          <div class="ex-wrong">✗ They <span class="hl-bad">teaches</span> English.</div>
+          <div class="ex-right">✓ They <span class="hl-s">teach</span> English.</div>
+        </div>
+      </div>
+
+      <!-- SUPER -S TEAM -->
+      <div class="team-card team-yes-s">
+        <div class="team-title">
+          <span class="team-pill">He / She / It</span>
+          <span class="team-rule">動詞尾要加 s / es！</span>
+        </div>
+        <div class="contrast-box">
+          <div class="ex-wrong">✗ He <span class="hl-bad">put</span> out fires.</div>
+          <div class="ex-right">✓ He put<span class="hl-s">s</span> out fires.</div>
+        </div>
+        <div class="contrast-box">
+          <div class="ex-wrong">✗ She <span class="hl-bad">teach</span> English.</div>
+          <div class="ex-right">✓ She teach<span class="hl-s">es</span> English.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip-banner">
+      💡 小秘訣：先圈出主角！只有 <strong style="color:#E06D53;">He / She / It</strong>（或 1 個人，如 My father / Miss Chan）才要幫動詞加 <strong>-s / -es</strong>！
+    </div>
+
+    <div class="cta-wrap">
+      <button class="btn-primary" id="btnStartGame" onclick="resumeOrStartGame()">🎮 開始 5 題檢視小遊戲 ➔</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: 5-QUESTION MINI-GAME -->
+  <section class="stage hidden" id="screen-game">
+    <div class="game-top">
+      <div class="progress-dots" id="progressDots"></div>
+      <span class="q-type-tag" id="qTypeTag">二選一挑戰</span>
+    </div>
+
+    <div class="question-box">
+      <div class="q-prompt-zh" id="qPromptZh"></div>
+      <div class="q-sentence" id="qSentence"></div>
+      <div class="bug-words hidden" id="bugWords"></div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback-box hidden" id="feedbackBox">
+      <span id="feedbackText"></span>
+    </div>
+
+    <div class="teacher-controls">
+      <button class="btn-secondary" onclick="showScreen('slide')">⬅ 回到規則簡報</button>
+      <div style="display:flex; gap:12px;">
+        <button class="btn-reveal" id="btnReveal" onclick="revealAnswer()">👀 揭曉答案</button>
+        <button class="btn-next hidden" id="btnNext" onclick="nextQuestion()">下一題 ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: SUMMARY -->
+  <section class="stage hidden" id="screen-summary">
+    <div class="summary-screen">
+      <div class="trophy">🏆</div>
+      <h2>Great Job, P.2! 完成 5 題檢測！</h2>
+      <p style="font-size:1.2rem; color:var(--muted); font-weight:700;">
+        答對題數：<span id="scoreText" style="color:#1E8E3E; font-weight:900;">5 / 5</span>
+      </p>
+      <div class="mantra-card">
+        🌟 今日必記口訣：<br />
+        <span style="color:#3C7A89;">I / You / We / They</span> ➔ 動詞保持原形（不加 s）！<br />
+        <span style="color:#E06D53;">He / She / It</span> ➔ 動詞要加 <strong>-s / -es</strong>！
+      </div>
+      <div class="summary-actions">
+        <button class="btn-secondary" onclick="showScreen('slide')">📖 Read Tips</button>
+        <button class="btn-primary" onclick="startGame()">🔄 Play Again</button>
+        <a class='nav-btn' href='/' style='padding:14px 24px; font-size:1.1rem;'>🏠 Revision Zone</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const questions = [
+      {
+        type: "choice",
+        tag: "第 1 題・二選一",
+        promptZh: "🚒 看清楚主角是 He！選一個正確的動詞：",
+        sentenceBefore: "He's a fireman. He ",
+        sentenceAfter: " out fires.",
+        options: ["put", "puts"],
+        answer: "puts",
+        explain: "主角是 He（Super +s Team），所以 put 要加 s 變成 puts！"
+      },
+      {
+        type: "choice",
+        tag: "第 2 題・二選一",
+        promptZh: "🙋‍♀️ 主角是 We，動詞要不要加 s？",
+        sentenceBefore: "We ",
+        sentenceAfter: " our teacher every day.",
+        options: ["help", "helps"],
+        answer: "help",
+        explain: "主角是 We（No -s Team），動詞保持原形 help，不用加 s！"
+      },
+      {
+        type: "choice",
+        tag: "第 3 題・二選一",
+        promptZh: "👩‍🏫 課本例句考考你！主角是 She：",
+        sentenceBefore: "She's a teacher. She ",
+        sentenceAfter: " English.",
+        options: ["teach", "teaches"],
+        answer: "teaches",
+        explain: "主角是 She，teach 字尾是 ch，所以要加 es 變成 teaches！"
+      },
+      {
+        type: "bug",
+        tag: "第 4 題・抓錯蟲 🐛",
+        promptZh: "🐛 這句話裡有一個字錯了，請點出那個錯字！",
+        words: ["They", "puts", "out", "fires", "together."],
+        bugIndex: 1,
+        correction: "puts ➔ put",
+        explain: "主角是 They（No -s Team），所以不可以用 puts，要改成原形 put！"
+      },
+      {
+        type: "bug",
+        tag: "第 5 題・抓錯蟲（進階）🐛",
+        promptZh: "🐛 提示：My father 就是 He！找出句子裡的錯字：",
+        words: ["My", "father", "cook", "dinner", "for", "us."],
+        bugIndex: 2,
+        correction: "cook ➔ cooks",
+        explain: "My father = He（1 個男生），所以動詞 cook 要加 s 變成 cooks！"
+      }
+    ];
+
+    let currentIdx = 0;
+    let selectedVal = null;
+    let revealed = false;
+    let score = 0;
+    let gameInProgress = false;
+
+    function showScreen(name) {
+      ["slide", "game", "summary"].forEach(s => {
+        document.getElementById("screen-" + s).classList.toggle("hidden", s !== name);
+      });
+      document.getElementById("btnBackToSlide").classList.toggle("hidden", name === "slide");
+      if (name === "slide") {
+        const cta = document.getElementById("btnStartGame");
+        cta.textContent = gameInProgress
+          ? `▶ 繼續第 ${currentIdx + 1} 題 ➔`
+          : "🎮 開始 5 題檢視小遊戲 ➔";
+      }
+    }
+
+    function resumeOrStartGame() {
+      if (gameInProgress) {
+        showScreen("game");
+      } else {
+        startGame();
+      }
+    }
+
+    function startGame() {
+      gameInProgress = true;
+      currentIdx = 0;
+      score = 0;
+      showScreen("game");
+      renderQuestion();
+    }
+
+    function renderDots() {
+      const dotsEl = document.getElementById("progressDots");
+      dotsEl.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const d = document.createElement("div");
+        d.className = "dot" + (idx < currentIdx ? " done" : idx === currentIdx ? " active" : "");
+        d.textContent = idx + 1;
+        dotsEl.appendChild(d);
+      });
+    }
+
+    function renderQuestion() {
+      selectedVal = null;
+      revealed = false;
+      const q = questions[currentIdx];
+
+      renderDots();
+      document.getElementById("qTypeTag").textContent = q.tag;
+      document.getElementById("qPromptZh").textContent = q.promptZh;
+      document.getElementById("feedbackBox").classList.add("hidden");
+      document.getElementById("btnReveal").classList.remove("hidden");
+      document.getElementById("btnNext").classList.add("hidden");
+
+      const qSentence = document.getElementById("qSentence");
+      const optionsGrid = document.getElementById("optionsGrid");
+      const bugWords = document.getElementById("bugWords");
+
+      if (q.type === "choice") {
+        bugWords.classList.add("hidden");
+        optionsGrid.classList.remove("hidden");
+        qSentence.innerHTML = `${q.sentenceBefore}<span class="blank-slot" id="blankSlot">_____</span>${q.sentenceAfter}`;
+        optionsGrid.innerHTML = "";
+        q.options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.textContent = opt;
+          btn.onclick = () => selectChoice(opt, btn);
+          optionsGrid.appendChild(btn);
+        });
+      } else {
+        optionsGrid.classList.add("hidden");
+        bugWords.classList.remove("hidden");
+        qSentence.textContent = "請點選錯誤的單字：";
+        bugWords.innerHTML = "";
+        q.words.forEach((w, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "bug-word-btn";
+          btn.textContent = w;
+          btn.onclick = () => selectBug(idx, btn);
+          bugWords.appendChild(btn);
+        });
+      }
+    }
+
+    function selectChoice(val, btn) {
+      if (revealed) return;
+      selectedVal = val;
+      document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      const slot = document.getElementById("blankSlot");
+      if (slot) slot.textContent = val;
+      revealAnswer();
+    }
+
+    function selectBug(idx, btn) {
+      if (revealed) return;
+      selectedVal = idx;
+      document.querySelectorAll(".bug-word-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      revealAnswer();
+    }
+
+    function revealAnswer() {
+      if (revealed) return;
+      revealed = true;
+      const q = questions[currentIdx];
+      const fb = document.getElementById("feedbackBox");
+      const fbText = document.getElementById("feedbackText");
+
+      let isCorrect = false;
+      if (q.type === "choice") {
+        isCorrect = selectedVal === q.answer;
+        document.querySelectorAll(".opt-btn").forEach(b => {
+          b.disabled = true;
+          if (b.textContent === q.answer) b.classList.add("correct");
+          else if (b.textContent === selectedVal) b.classList.add("wrong");
+        });
+        const slot = document.getElementById("blankSlot");
+        if (slot) {
+          slot.textContent = q.answer;
+          slot.style.color = "#1E8E3E";
+        }
+      } else {
+        isCorrect = selectedVal === q.bugIndex;
+        document.querySelectorAll(".bug-word-btn").forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.bugIndex) b.classList.add("correct");
+          else if (idx === selectedVal) b.classList.add("wrong");
+        });
+      }
+
+      if (isCorrect) {
+        score++;
+        spawnConfetti();
+      }
+
+      fb.className = "feedback-box " + (isCorrect ? "ok" : "oops");
+      const prefix = isCorrect ? "🎉 答對了！" : (q.type === "bug" ? `💡 正確改法：${q.correction}。` : `💡 正確答案是 ${q.answer}。`);
+      fbText.textContent = `${prefix} ${q.explain}`;
+      fb.classList.remove("hidden");
+
+      document.getElementById("btnReveal").classList.add("hidden");
+      const btnNext = document.getElementById("btnNext");
+      btnNext.textContent = currentIdx === questions.length - 1 ? "查看總結 🏆" : "下一題 ➔";
+      btnNext.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        gameInProgress = false;
+        document.getElementById("scoreText").textContent = `${score} / ${questions.length}`;
+        showScreen("summary");
+        spawnConfetti();
+      }
+    }
+
+    function spawnConfetti() {
+      const colors = ["#F4A896", "#9EC5CB", "#FDE08D", "#A89BC9", "#A8D8B9"];
+      for (let i = 0; i < 24; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = (1.1 + Math.random() * 0.9) + "s";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 2200);
+      }
+    }
+  </script>
+</body>
+</html>
