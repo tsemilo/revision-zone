@@ -634,7 +634,6 @@
     <div class="teacher-controls">
       <button class="btn-secondary" onclick="showScreen('slide')">⬅ 回到溫習小卡</button>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-reveal" id="btnReveal" onclick="revealAnswer()">👀 揭曉答案</button>
         <button class="btn-next hidden" id="btnNext" onclick="nextQuestion()">下一題 ➔</button>
       </div>
     </div>
@@ -886,11 +885,9 @@
       const choiceGrid = document.getElementById("choiceGrid");
       const feedbackBox = document.getElementById("feedbackBox");
       const btnNext = document.getElementById("btnNext");
-      const btnReveal = document.getElementById("btnReveal");
 
       feedbackBox.className = "feedback-box hidden";
       btnNext.classList.add("hidden");
-      btnReveal.classList.remove("hidden");
       btnNext.textContent = currentIdx === activeQuiz.length - 1 ? "查看總結 ➔" : "下一題 ➔";
 
       if (q.type === "choice") {
@@ -960,40 +957,15 @@
       showFeedback(isOk, q.explain);
     }
 
-    function revealAnswer() {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-      const q = activeQuiz[currentIdx];
-      results[currentIdx] = false;
-
-      if (q.type === "choice") {
-        const slot = document.getElementById("blankSlot");
-        slot.textContent = q.answer;
-        slot.classList.add("filled-ok");
-        document.querySelectorAll(".choice-btn").forEach(b => {
-          b.disabled = true;
-          if (b.dataset.val === q.answer) b.classList.add("correct");
-        });
-      } else {
-        document.querySelectorAll(".word-btn").forEach(b => {
-          if (b.tagName === "BUTTON") b.disabled = true;
-          if (b.dataset.target === "true") b.classList.add("word-correct");
-        });
-      }
-      showFeedback(false, `答案是 ${q.answer || q.answerDisplay}。${q.explain}`, true, "💡 揭曉答案（本題不計分）：");
-    }
-
-    function showFeedback(isOk, explain, skippedConfetti = false, customPrefix = "") {
+    function showFeedback(isOk, explain) {
       renderDots();
       const box = document.getElementById("feedbackBox");
       const text = document.getElementById("feedbackText");
       box.className = `feedback-box ${isOk ? "feedback-ok" : "feedback-bad"}`;
-      const prefix = customPrefix || (isOk ? "✅ 答對了！" : "❌ 再看一次提示：");
-      text.textContent = prefix + explain;
+      text.textContent = (isOk ? "✅ 答對了！" : "❌ 再看一次提示：") + explain;
       document.getElementById("btnNext").classList.remove("hidden");
-      document.getElementById("btnReveal").classList.add("hidden");
 
-      if (isOk && !skippedConfetti) launchConfetti();
+      if (isOk) launchConfetti();
     }
 
     function nextQuestion() {
