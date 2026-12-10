@@ -163,25 +163,26 @@
 
   function buildStampSvg(color) {
     const c = color || "#1E293B";
+    const uid = "rz_" + Math.random().toString(36).slice(2, 8);
     return `
-      <svg viewBox="0 0 120 120" width="84" height="84" aria-label="GOOD JOB stamp">
-        <circle cx="60" cy="60" r="56" fill="rgba(255,255,255,0.92)" stroke="${c}" stroke-width="3.5"/>
-        <circle cx="60" cy="60" r="50" fill="none" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 2"/>
-        <circle cx="60" cy="60" r="35" fill="none" stroke="${c}" stroke-width="1.5"/>
+      <svg viewBox="0 0 120 120" width="84" height="84" aria-label="Miss Tse says GOOD JOB! stamp">
+        <circle cx="60" cy="60" r="57" fill="rgba(255,255,255,0.96)" stroke="${c}" stroke-width="3.2"/>
+        <circle cx="60" cy="60" r="53" fill="none" stroke="${c}" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+        <circle cx="60" cy="60" r="33" fill="none" stroke="${c}" stroke-width="1.4"/>
         <defs>
-          <path id="rzTopArc" d="M 18,60 A 42,42 0 1,1 102,60" />
-          <path id="rzBotArc" d="M 102,62 A 42,42 0 1,1 18,62" />
+          <path id="${uid}_top" d="M 21,60 A 39,39 0 1,1 99,60" />
+          <path id="${uid}_bot" d="M 14,60 A 46,46 0 0,0 106,60" />
         </defs>
-        <text fill="${c}" font-size="11.5" font-weight="900" font-family="Nunito, Arial, sans-serif" letter-spacing="0.6">
-          <textPath href="#rzTopArc" startOffset="50%" text-anchor="middle">Your teacher says</textPath>
+        <text fill="${c}" font-size="11.2" font-weight="900" font-family="Nunito, Arial, sans-serif" letter-spacing="0.5">
+          <textPath href="#${uid}_top" startOffset="50%" text-anchor="middle">Miss Tse says</textPath>
         </text>
-        <text fill="${c}" font-size="10.2" font-weight="800" font-family="Nunito, Arial, sans-serif" letter-spacing="0.5">
-          <textPath href="#rzBotArc" startOffset="50%" text-anchor="middle">Keep up the great work</textPath>
+        <text fill="${c}" font-size="11" font-weight="900" font-family="Nunito, Arial, sans-serif" letter-spacing="0.6">
+          <textPath href="#${uid}_bot" startOffset="50%" text-anchor="middle">Keep it up!</textPath>
         </text>
-        <text x="60" y="42" text-anchor="middle" fill="${c}" font-size="11">★ ★ ★</text>
+        <text x="60" y="42" text-anchor="middle" fill="${c}" font-size="10.5">★ ★ ★</text>
         <rect x="7" y="47" width="106" height="25" rx="4" fill="#fff" stroke="${c}" stroke-width="2"/>
         <text x="60" y="65" text-anchor="middle" fill="${c}" font-size="16" font-weight="900" font-family="Nunito, Arial, sans-serif">GOOD JOB!</text>
-        <text x="60" y="85" text-anchor="middle" fill="${c}" font-size="11">★ ★ ★</text>
+        <text x="60" y="85" text-anchor="middle" fill="${c}" font-size="10.5">★ ★ ★</text>
       </svg>
     `;
   }
