@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P.6 Follow-up: Relative pronouns: who &amp; which</title>
+  <style>
+    :root {
+      --bg-cream: #FFF9F2;
+      --card-white: #FFFFFF;
+      --pastel-peach: #F4A896;
+      --pastel-blue: #9EC5CB;
+      --pastel-mint: #A8D8B9;
+      --pastel-yellow: #FDE08D;
+      --pastel-lav: #C7BBE3;
+      --ink: #2E3440;
+      --muted: #5E6778;
+      --red: #E53935;
+      --red-bg: #FFEBEE;
+      --green: #1E8E3E;
+      --green-bg: #E6F4EA;
+      --hl-bg: #FFF3B0;
+      --hl-border: #F59E0B;
+      --shadow: 0 10px 28px rgba(46, 52, 64, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Comic Sans MS", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top left, #FFF3E4, var(--bg-cream) 55%, #EEF7FA);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 20px 28px;
+    }
+
+    .topbar {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+    .badge-grade { background: var(--pastel-yellow); color: var(--ink); }
+    .badge-topic { background: var(--pastel-blue); color: #16323A; }
+
+    .nav-btn {
+      background: #fff;
+      border: 2px solid #DCE3EC;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--card-white);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 4px solid #F3E4D3;
+      padding: 28px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== SCREEN 1: RECAP SLIDE ===== */
+    .slide-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .slide-header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.7rem, 3.1vw, 2.35rem);
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .slide-header p {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 900px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+
+    .rule-card {
+      border-radius: 22px;
+      padding: 18px 20px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rule-1 { background: #FFF4EF; border-color: var(--pastel-peach); }
+    .rule-2 { background: #F2FAFC; border-color: var(--pastel-blue); }
+    .rule-3 { background: #F5FBF4; border-color: var(--pastel-mint); }
+
+    .rule-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rule-pill {
+      font-size: 1.12rem;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 12px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .rule-1 .rule-pill { background: #E06D53; }
+    .rule-2 .rule-pill { background: #3C7A89; }
+    .rule-3 .rule-pill { background: #3B8A5A; }
+
+    .rule-sub {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .ex-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      font-weight: 700;
+      border: 2px solid rgba(46,52,64,0.06);
+    }
+    .ex-line {
+      margin-top: 6px;
+      padding-left: 2px;
+    }
+    .ex-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+    .lbl-who { background: #E0F2FE; color: #0369A1; }
+    .lbl-which { background: #FEF3C7; color: #92400E; }
+
+    .hl-ant {
+      background: var(--hl-bg);
+      border-bottom: 3px solid var(--hl-border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .kw-who {
+      color: #0284C7;
+      font-weight: 900;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .kw-which {
+      color: #D97706;
+      font-weight: 900;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contrast-row {
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 1.02rem;
+      line-height: 1.6;
+      font-weight: 700;
+      border: 2px solid rgba(46,52,64,0.06);
+    }
+    .contrast-wrong { background: var(--red-bg); border-color: #FECACA; }
+    .contrast-right { background: var(--green-bg); border-color: #BBF7D0; }
+
+    .mark-x { color: var(--red); font-weight: 900; margin-right: 4px; }
+    .mark-ok { color: var(--green); font-weight: 900; margin-right: 4px; }
+    .strike-bad {
+      color: var(--red);
+      text-decoration: line-through;
+      font-weight: 900;
+      background: #FEE2E2;
+      padding: 0 5px;
+      border-radius: 5px;
+    }
+    .verb-bad {
+      color: var(--red);
+      font-weight: 900;
+      background: #FEE2E2;
+      padding: 0 6px;
+      border-radius: 5px;
+    }
+    .verb-good {
+      color: var(--green);
+      font-weight: 900;
+      background: #DCFCE7;
+      padding: 0 6px;
+      border-radius: 5px;
+    }
+    .tip-note {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .cta-wrap {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FF8A65, #F06292);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 38px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(240, 98, 146, 0.30);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(240, 98, 146, 0.36);
+    }
+
+    /* ===== SCREEN 2: 5-QUESTION MINI-GAME ===== */
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #E8EEF5;
+      color: var(--muted);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .dot.active { background: var(--pastel-yellow); color: var(--ink); transform: scale(1.12); box-shadow: 0 0 0 3px #F5C242; }
+    .dot.done-ok { background: var(--green); color: #fff; }
+    .dot.done-bad { background: var(--red); color: #fff; }
+
+    .q-type-tag {
+      background: #EFE9FA;
+      color: #4D3B7A;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .question-box {
+      background: #FAFBFD;
+      border: 3px solid #E3E9F2;
+      border-radius: 22px;
+      padding: 24px 26px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .q-prompt-zh {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .q-sentence {
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.8;
+      color: var(--ink);
+      display: block;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 110px;
+      padding: 0 14px;
+      margin: 0 6px;
+      border-bottom: 4px solid #3C7A89;
+      color: #3C7A89;
+      font-weight: 900;
+    }
+    .blank-slot.filled-ok {
+      border-bottom: 4px solid var(--green);
+      color: var(--green);
+      background: var(--green-bg);
+      border-radius: 10px;
+    }
+    .blank-slot.filled-bad {
+      border-bottom: 4px solid var(--red);
+      color: var(--red);
+      background: var(--red-bg);
+      border-radius: 10px;
+    }
+
+    .choice-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      min-width: 180px;
+      padding: 16px 32px;
+      border-radius: 20px;
+      border: 3px solid #DCE3EC;
+      background: #fff;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+    .choice-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--pastel-blue);
+      background: #F4FAFC;
+    }
+    .choice-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .choice-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .word-btn {
+      display: inline-block;
+      padding: 2px 9px;
+      margin: 2px 2px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .word-btn:hover:not(:disabled) {
+      background: #E0F2FE;
+      border-color: #7DD3FC;
+    }
+    .word-btn.hl-ant-word {
+      background: var(--hl-bg);
+      border-bottom: 3px solid var(--hl-border);
+      border-radius: 8px;
+      font-weight: 900;
+    }
+    .word-btn.word-correct {
+      background: var(--green-bg) !important;
+      border-color: var(--green) !important;
+      color: var(--green) !important;
+      font-weight: 900;
+    }
+    .word-btn.word-wrong {
+      background: var(--red-bg) !important;
+      border-color: var(--red) !important;
+      color: var(--red) !important;
+    }
+
+    .feedback-box {
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .feedback-ok { background: var(--green-bg); color: #14532D; border: 2px solid #86EFAC; }
+    .feedback-bad { background: var(--red-bg); color: #7F1D1D; border: 2px solid #FCA5A5; }
+
+    .teacher-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--ink);
+      border: 2px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-reveal {
+      background: #FFFBEB;
+      color: #92400E;
+      border: 2px solid #FCD34D;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-next {
+      background: linear-gradient(135deg, #38BDF8, #0284C7);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+
+    /* ===== SCREEN 3: SUMMARY ===== */
+    .summary-screen {
+      text-align: center;
+      padding: 14px 10px;
+    }
+    .trophy { font-size: 4rem; margin-bottom: 6px; }
+    .summary-screen h2 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      font-weight: 900;
+    }
+    .mantra-card {
+      max-width: 720px;
+      margin: 18px auto 24px;
+      background: #F8FAFC;
+      border: 3px solid #DCEEF2;
+      border-radius: 22px;
+      padding: 18px 24px;
+      text-align: left;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.8;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall 1.1s ease-out forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(160px) rotate(320deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="badge-group">
+      <span class="badge badge-grade">P.6 (6D)</span>
+      <span class="badge badge-topic">Unit 6: Relative pronouns: who &amp; which</span>
+    </div>
+    <div class="badge-group">
+      <button class="nav-btn" onclick="showScreen('slide')">📖 Read Tips</button>
+      <a class="nav-btn" href="../">🏠 Revision Zone</a>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: RECAP & ERROR CONTRAST SLIDE -->
+  <main class="stage" id="screen-slide">
+    <div class="slide-header">
+      <h1>Relative pronouns: <span style="color:#0284C7;">who</span> &amp; <span style="color:#D97706;">which</span></h1>
+      <p>先看清楚 <span class="hl-ant">highlight 的人或物</span>，再選出正確的關係代名詞！</p>
+    </div>
+
+    <section class="rules-grid">
+      <!-- Card 1: Merged Rule 1 + Textbook Examples -->
+      <div class="rule-card rule-1">
+        <div class="rule-head">
+          <span class="rule-pill">1. who vs which</span>
+          <span class="rule-sub">看前面的人或物</span>
+        </div>
+
+        <div class="ex-box">
+          <span class="ex-label lbl-who">who ➔ 人 / 會說話的動物角色</span>
+          <div class="ex-line">1. The story is about <span class="hl-ant">a selfish man</span> <span class="kw-who">who</span> only thinks about himself.</div>
+          <div class="ex-line">2. Dorothy meets <span class="hl-ant">Lion</span> <span class="kw-who">who</span> needs some courage.</div>
+        </div>
+
+        <div class="ex-box">
+          <span class="ex-label lbl-which">which ➔ 物件 / 一般動物</span>
+          <div class="ex-line">1. There is <span class="hl-ant">a very strong wind</span> <span class="kw-which">which</span> blows Dorothy's house away.</div>
+          <div class="ex-line">2. She meets <span class="hl-ant">an ugly beast</span> <span class="kw-which">which</span> lives in a castle.</div>
+        </div>
+      </div>
+
+      <!-- Card 2: No Duplicate Pronouns -->
+      <div class="rule-card rule-2">
+        <div class="rule-head">
+          <span class="rule-pill">2. 勿留重複代名詞</span>
+          <span class="rule-sub">刪走 he / she / it</span>
+        </div>
+
+        <div class="contrast-row contrast-wrong">
+          <span class="mark-x">✗</span>
+          It is about <span class="hl-ant">a girl</span> <span class="kw-who">who</span> <span class="strike-bad">she</span> finds herself in Oz.
+        </div>
+
+        <div class="contrast-row contrast-right">
+          <span class="mark-ok">➔ ✓</span>
+          It is about <span class="hl-ant">a girl</span> <span class="kw-who">who</span> finds herself in Oz.
+        </div>
+
+        <div class="tip-note">
+          💡 <strong>who / which</strong> 已經代替了原本的 <strong>he / she / it</strong>，合併句子後不能再多寫一次！
+        </div>
+      </div>
+
+      <!-- Card 3: Singular Antecedent + Verb -s/-es -->
+      <div class="rule-card rule-3">
+        <div class="rule-head">
+          <span class="rule-pill">3. 單數人/物 ➔ 動詞 +s</span>
+          <span class="rule-sub">小心動詞詞尾</span>
+        </div>
+
+        <div class="contrast-row contrast-wrong">
+          <span class="mark-x">✗</span>
+          Pinocchio is <span class="hl-ant">a dishonest boy</span> <span class="kw-who">who</span> <span class="verb-bad">tell</span> lies.
+        </div>
+
+        <div class="contrast-row contrast-right">
+          <span class="mark-ok">➔ ✓</span>
+          Pinocchio is <span class="hl-ant">a dishonest boy</span> <span class="kw-who">who</span> <span class="verb-good">tell<u>s</u></span> lies.
+        </div>
+
+        <div class="tip-note">
+          💡 如果 highlight 的人／物只有 <strong>1 個（單數）</strong>，後面的現在式動詞要加 <strong>-s / -es</strong>！
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-wrap">
+      <button class="btn-primary" id="btnStartGame" onclick="resumeOrStartGame()">🎮 開始 5 題小測驗 ➔</button>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: 5-QUESTION MINI-GAME -->
+  <section class="stage hidden" id="screen-game">
+    <div class="game-header">
+      <div class="progress-dots" id="progressDots"></div>
+      <span class="q-type-tag" id="qTypeTag">Stage 1</span>
+    </div>
+
+    <div class="question-box">
+      <div class="q-prompt-zh" id="qPromptZh">請看清楚 highlight 的人或物，點選正確答案：</div>
+      <div class="q-sentence" id="qSentence"></div>
+    </div>
+
+    <div class="choice-grid" id="choiceGrid"></div>
+
+    <div class="feedback-box hidden" id="feedbackBox">
+      <span id="feedbackText"></span>
+    </div>
+
+    <div class="teacher-controls">
+      <button class="btn-secondary" onclick="showScreen('slide')">⬅ 回到溫習小卡</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-reveal" id="btnReveal" onclick="revealAnswer()">👀 揭曉答案</button>
+        <button class="btn-next hidden" id="btnNext" onclick="nextQuestion()">下一題 ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: SUMMARY -->
+  <section class="stage hidden" id="screen-summary">
+    <div class="summary-screen">
+      <div class="trophy">🏆</div>
+      <h2>Awesome! 你完成了 5 題挑戰！</h2>
+      <p style="font-size:1.25rem; color:var(--muted); font-weight:800;">
+        答對題數：<span id="scoreText" style="color:#1E8E3E; font-weight:900;">5 / 5</span>
+      </p>
+      <div class="mantra-card">
+        🌟 本課 3 大重點回顧：<br />
+        1️⃣ <strong>who</strong> 用於 <strong>人／會說話的動物角色</strong>（如 Lion）；<strong>which</strong> 用於 <strong>物件／一般動物</strong>。<br />
+        2️⃣ 合併句子後，<strong>who / which</strong> 已代替 <strong>he / she / it</strong>，不可重複。<br />
+        3️⃣ 先看清前面 highlight 的人／物：如果是 <strong>1 個（單數）</strong>，後面動詞記得加 <strong>-s / -es</strong>！
+      </div>
+      <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="showScreen('slide')">📖 Read Tips</button>
+        <button class="btn-primary" onclick="startGame()">🔄 Play Again</button>
+        <a class="btn-secondary" href="../" style="text-decoration:none; display:inline-flex; align-items:center;">🏠 Revision Zone</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 10-question bank across 3 progressive stages:
+    // Stage 1 (4 Qs): Choose who / which (antecedent highlighted)
+    // Stage 2 (3 Qs): Spot the extra pronoun (he / she / it) in the sentence
+    // Stage 3 (3 Qs): Spot the verb missing -s/-es after a singular antecedent
+    const BANK_STAGE_1 = [
+      {
+        stage: 1,
+        type: "choice",
+        tag: "Stage 1 · 辨別 who / which",
+        prompt: "請看清楚 highlight 的人或物，選出正確的關係代名詞：",
+        before: "The story is about ",
+        ant: "a selfish man",
+        after: " only thinks about himself.",
+        answer: "who",
+        explain: "「a selfish man」是人，所以要用 who！"
+      },
+      {
+        stage: 1,
+        type: "choice",
+        tag: "Stage 1 · 辨別 who / which",
+        prompt: "請看清楚 highlight 的人或物，選出正確的關係代名詞：",
+        before: "There is ",
+        ant: "a very strong wind",
+        after: " blows Dorothy's house away.",
+        answer: "which",
+        explain: "「a very strong wind」是物件／自然現象，所以要用 which！"
+      },
+      {
+        stage: 1,
+        type: "choice",
+        tag: "Stage 1 · 動物角色特例",
+        prompt: "請看清楚 highlight 的角色，選出正確的關係代名詞：",
+        before: "On the road, Dorothy meets ",
+        ant: "Lion",
+        after: " needs some courage.",
+        answer: "who",
+        explain: "故事裡有名字、會說話的動物角色（如 Lion）視作人物，要用 who！"
+      },
+      {
+        stage: 1,
+        type: "choice",
+        tag: "Stage 1 · 一般動物辨析",
+        prompt: "請看清楚 highlight 的動物，選出正確的關係代名詞：",
+        before: "The brave girl falls in love with ",
+        ant: "an ugly beast",
+        after: " lives in a castle.",
+        answer: "which",
+        explain: "「an ugly beast」是一般動物／野獸（非擬人角色），所以用 which！"
+      }
+    ];
+
+    const BANK_STAGE_2 = [
+      {
+        stage: 2,
+        type: "spot",
+        tag: "Stage 2 · 抓出多餘代名詞",
+        prompt: "這句多了一個不需要的代名詞！請點出句子中「多餘的字」：",
+        tokens: [
+          { text: "I have" },
+          { text: "a sister", ant: true },
+          { text: "who" },
+          { text: "she", target: true },
+          { text: "likes painting pictures." }
+        ],
+        answerDisplay: "she",
+        explain: "who 已經代替了 a sister，所以後面的「she」是多餘的，應該刪去！"
+      },
+      {
+        stage: 2,
+        type: "spot",
+        tag: "Stage 2 · 抓出多餘代名詞",
+        prompt: "這句多了一個不需要的代名詞！請點出句子中「多餘的字」：",
+        tokens: [
+          { text: "My neighbour has" },
+          { text: "a dog", ant: true },
+          { text: "which" },
+          { text: "it", target: true },
+          { text: "often barks at night." }
+        ],
+        answerDisplay: "it",
+        explain: "which 已經代替了 a dog，不能再保留「it」！"
+      },
+      {
+        stage: 2,
+        type: "spot",
+        tag: "Stage 2 · 抓出多餘代名詞",
+        prompt: "這句多了一個不需要的代名詞！請點出句子中「多餘的字」：",
+        tokens: [
+          { text: "Mr Chow bought" },
+          { text: "a flat", ant: true },
+          { text: "which" },
+          { text: "it", target: true },
+          { text: "has a nice balcony." }
+        ],
+        answerDisplay: "it",
+        explain: "which 已經代替了 a flat，要把重複的「it」刪去！"
+      }
+    ];
+
+    const BANK_STAGE_3 = [
+      {
+        stage: 3,
+        type: "spot",
+        tag: "Stage 3 · 抓出漏加 -s 的動詞",
+        prompt: "先看 highlight 的單數人／物，再點出後面「寫錯（漏加 -s）」的動詞：",
+        tokens: [
+          { text: "Pinocchio is" },
+          { text: "a dishonest boy", ant: true },
+          { text: "who" },
+          { text: "tell", target: true },
+          { text: "lies." }
+        ],
+        answerDisplay: "tell ➔ tells",
+        explain: "前面的「a dishonest boy」只有 1 個人（單數），所以後面的動詞要加 -s 變成 tells！"
+      },
+      {
+        stage: 3,
+        type: "spot",
+        tag: "Stage 3 · 抓出漏加 -s 的動詞",
+        prompt: "先看 highlight 的單數人／物，再點出後面「寫錯（漏加 -s）」的動詞：",
+        tokens: [
+          { text: "David is talking to" },
+          { text: "a girl", ant: true },
+          { text: "who" },
+          { text: "play", target: true },
+          { text: "the piano." }
+        ],
+        answerDisplay: "play ➔ plays",
+        explain: "前面的「a girl」是單數，所以動詞要寫作 plays！"
+      },
+      {
+        stage: 3,
+        type: "spot",
+        tag: "Stage 3 · 抓出漏加 -s 的動詞",
+        prompt: "先看 highlight 的單數人／物，再點出後面「寫錯（漏加 -s）」的動詞：",
+        tokens: [
+          { text: "My neighbour has" },
+          { text: "a dog", ant: true },
+          { text: "which" },
+          { text: "bark", target: true },
+          { text: "at night." }
+        ],
+        answerDisplay: "bark ➔ barks",
+        explain: "前面的「a dog」只有 1 隻（單數），所以後面的動詞要加 -s 變成 barks！"
+      }
+    ];
+
+    let activeQuiz = [];
+    let currentIdx = 0;
+    let results = [];
+    let answeredCurrent = false;
+    let gameStarted = false;
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickFiveQuestions() {
+      const s1 = shuffle(BANK_STAGE_1).slice(0, 2);
+      const twoFromS2 = Math.random() < 0.5;
+      const s2 = shuffle(BANK_STAGE_2).slice(0, twoFromS2 ? 2 : 1);
+      const s3 = shuffle(BANK_STAGE_3).slice(0, twoFromS2 ? 1 : 2);
+      return [...s1, ...s2, ...s3];
+    }
+
+    function showScreen(name) {
+      document.getElementById("screen-slide").classList.toggle("hidden", name !== "slide");
+      document.getElementById("screen-game").classList.toggle("hidden", name !== "game");
+      document.getElementById("screen-summary").classList.toggle("hidden", name !== "summary");
+
+      const startBtn = document.getElementById("btnStartGame");
+      if (name === "slide" && gameStarted && currentIdx < activeQuiz.length) {
+        startBtn.textContent = `▶ 繼續第 ${currentIdx + 1} 題 ➔`;
+      } else if (!gameStarted) {
+        startBtn.textContent = "🎮 開始 5 題小測驗 ➔";
+      }
+    }
+
+    function resumeOrStartGame() {
+      if (gameStarted && currentIdx < activeQuiz.length) {
+        showScreen("game");
+      } else {
+        startGame();
+      }
+    }
+
+    function startGame() {
+      activeQuiz = pickFiveQuestions();
+      currentIdx = 0;
+      results = new Array(activeQuiz.length).fill(null);
+      gameStarted = true;
+      showScreen("game");
+      renderQuestion();
+    }
+
+    function renderDots() {
+      const dotsEl = document.getElementById("progressDots");
+      dotsEl.innerHTML = activeQuiz.map((_, idx) => {
+        let cls = "dot";
+        if (idx === currentIdx) cls += " active";
+        else if (results[idx] === true) cls += " done-ok";
+        else if (results[idx] === false) cls += " done-bad";
+        return `<div class="${cls}">${idx + 1}</div>`;
+      }).join("");
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = activeQuiz[currentIdx];
+      renderDots();
+
+      document.getElementById("qTypeTag").textContent = q.tag;
+      document.getElementById("qPromptZh").textContent = q.prompt;
+
+      const sentenceEl = document.getElementById("qSentence");
+      const choiceGrid = document.getElementById("choiceGrid");
+      const feedbackBox = document.getElementById("feedbackBox");
+      const btnNext = document.getElementById("btnNext");
+      const btnReveal = document.getElementById("btnReveal");
+
+      feedbackBox.className = "feedback-box hidden";
+      btnNext.classList.add("hidden");
+      btnReveal.classList.remove("hidden");
+      btnNext.textContent = currentIdx === activeQuiz.length - 1 ? "查看總結 ➔" : "下一題 ➔";
+
+      if (q.type === "choice") {
+        sentenceEl.innerHTML = `${q.before}<span class="hl-ant">${q.ant}</span><span class="blank-slot" id="blankSlot">____</span>${q.after}`;
+        choiceGrid.classList.remove("hidden");
+        choiceGrid.innerHTML = `
+          <button class="choice-btn" data-val="who" onclick="handleChoice('who', this)">who</button>
+          <button class="choice-btn" data-val="which" onclick="handleChoice('which', this)">which</button>
+        `;
+      } else {
+        choiceGrid.classList.add("hidden");
+        choiceGrid.innerHTML = "";
+        sentenceEl.innerHTML = buildInteractiveSentence(q.tokens);
+      }
+    }
+
+    function buildInteractiveSentence(tokens) {
+      let html = "";
+      tokens.forEach(tok => {
+        if (tok.ant) {
+          html += `<span class="word-btn hl-ant-word" style="cursor:default;">${tok.text}</span> `;
+        } else if (tok.target) {
+          html += `<button class="word-btn" data-target="true" onclick="handleWordClick(this)">${tok.text}</button> `;
+        } else {
+          const words = tok.text.split(" ");
+          words.forEach(w => {
+            html += `<button class="word-btn" data-target="false" onclick="handleWordClick(this)">${w}</button> `;
+          });
+        }
+      });
+      return html.trim();
+    }
+
+    function handleChoice(val, btnEl) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const q = activeQuiz[currentIdx];
+      const isOk = val === q.answer;
+      results[currentIdx] = isOk;
+
+      const slot = document.getElementById("blankSlot");
+      slot.textContent = val;
+      slot.classList.add(isOk ? "filled-ok" : "filled-bad");
+
+      document.querySelectorAll(".choice-btn").forEach(b => {
+        b.disabled = true;
+        if (b.dataset.val === q.answer) b.classList.add("correct");
+        else if (b === btnEl && !isOk) b.classList.add("wrong");
+      });
+
+      showFeedback(isOk, q.explain);
+    }
+
+    function handleWordClick(btnEl) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const q = activeQuiz[currentIdx];
+      const isOk = btnEl.dataset.target === "true";
+      results[currentIdx] = isOk;
+
+      document.querySelectorAll(".word-btn").forEach(b => {
+        if (b.tagName === "BUTTON") b.disabled = true;
+        if (b.dataset.target === "true") b.classList.add("word-correct");
+      });
+      if (!isOk) btnEl.classList.add("word-wrong");
+
+      showFeedback(isOk, q.explain);
+    }
+
+    function revealAnswer() {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const q = activeQuiz[currentIdx];
+      results[currentIdx] = true;
+
+      if (q.type === "choice") {
+        const slot = document.getElementById("blankSlot");
+        slot.textContent = q.answer;
+        slot.classList.add("filled-ok");
+        document.querySelectorAll(".choice-btn").forEach(b => {
+          b.disabled = true;
+          if (b.dataset.val === q.answer) b.classList.add("correct");
+        });
+      } else {
+        document.querySelectorAll(".word-btn").forEach(b => {
+          if (b.tagName === "BUTTON") b.disabled = true;
+          if (b.dataset.target === "true") b.classList.add("word-correct");
+        });
+      }
+      showFeedback(true, `答案：${q.answer || q.answerDisplay}。${q.explain}`, true);
+    }
+
+    function showFeedback(isOk, explain, skippedConfetti = false) {
+      renderDots();
+      const box = document.getElementById("feedbackBox");
+      const text = document.getElementById("feedbackText");
+      box.className = `feedback-box ${isOk ? "feedback-ok" : "feedback-bad"}`;
+      text.textContent = (isOk ? "✅ 答對了！" : "❌ 再看一次提示：") + explain;
+      document.getElementById("btnNext").classList.remove("hidden");
+      document.getElementById("btnReveal").classList.add("hidden");
+
+      if (isOk && !skippedConfetti) launchConfetti();
+    }
+
+    function nextQuestion() {
+      if (currentIdx < activeQuiz.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      gameStarted = false;
+      const score = results.filter(Boolean).length;
+      document.getElementById("scoreText").textContent = `${score} / ${activeQuiz.length}`;
+      showScreen("summary");
+      if (score >= 4) launchConfetti();
+    }
+
+    function launchConfetti() {
+      const colors = ["#F4A896", "#9EC5CB", "#FDE08D", "#A8D8B9", "#C7BBE3"];
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.top = (15 + Math.random() * 25) + "vh";
+        el.style.background = colors[i % colors.length];
+        el.style.animationDelay = (Math.random() * 0.25) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1400);
+      }
+    }
+  </script>
+</body>
+</html>
