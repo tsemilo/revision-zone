@@ -1,8 +1,61 @@
 (function () {
-  // Paste your Google Apps Script Web App URL below once deployed:
+  // Google Apps Script Web App URL
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby88BahFw8ys7T43ckVEqOJ2ObbwjuTMzOqaTjb6L1GZmdT_jEpKfUBcSQZ2vnRJ-qDHg/exec";
 
   const STORAGE_KEY = "rz_student_attendance_v1";
+
+  const ROSTERS = {
+    "2B": [
+      { no: "01", name: "Michael" },
+      { no: "02", name: "Ailsa" },
+      { no: "03", name: "Sabrina" },
+      { no: "04", name: "Koby" },
+      { no: "05", name: "Mina" },
+      { no: "06", name: "Henry" },
+      { no: "07", name: "Jasper" },
+      { no: "08", name: "Elvis" },
+      { no: "09", name: "Jack" },
+      { no: "10", name: "Hazel" },
+      { no: "11", name: "Hayden" },
+      { no: "12", name: "Arthur" },
+      { no: "13", name: "Yasmin" },
+      { no: "14", name: "Angie" },
+      { no: "15", name: "Ben" },
+      { no: "16", name: "Archie" },
+      { no: "17", name: "Nathan" },
+      { no: "18", name: "Jay" },
+      { no: "19", name: "Dada" },
+      { no: "20", name: "Tiffany" },
+      { no: "21", name: "Walden" }
+    ],
+    "6D": [
+      { no: "01", name: "Psyche" },
+      { no: "02", name: "Jackie" },
+      { no: "03", name: "Jenny" },
+      { no: "04", name: "Jasmine" },
+      { no: "05", name: "Eden" },
+      { no: "06", name: "Jason" },
+      { no: "07", name: "Kaka" },
+      { no: "08", name: "Hayden" },
+      { no: "09", name: "Lucas" },
+      { no: "10", name: "Arno" },
+      { no: "11", name: "Daemon" },
+      { no: "12", name: "Kayden" },
+      { no: "13", name: "Angel" },
+      { no: "14", name: "Jenny" },
+      { no: "15", name: "Vanessa" },
+      { no: "16", name: "Katie" },
+      { no: "17", name: "Hayley" },
+      { no: "18", name: "Felix" },
+      { no: "19", name: "Noah" },
+      { no: "20", name: "Mia" },
+      { no: "21", name: "Samson" },
+      { no: "22", name: "Mianca" },
+      { no: "23", name: "Arissa" },
+      { no: "24", name: "Ewanis" },
+      { no: "25", name: "Jimmy" }
+    ]
+  };
 
   function loadState() {
     try {
@@ -43,28 +96,43 @@
       .rz-checkin-title {
         font-size: 1.18rem;
         font-weight: 900;
-        margin: 0 0 10px;
+        margin: 0 0 12px;
         color: #2E3440;
       }
       .rz-checkin-row {
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 10px;
+        gap: 12px;
         flex-wrap: wrap;
       }
-      .rz-input, .rz-select {
-        padding: 10px 14px;
+      .rz-class-pill {
+        padding: 10px 16px;
+        border-radius: 14px;
+        font-size: 1.02rem;
+        font-weight: 900;
+        background: #E1F2F5;
+        color: #205B66;
+        border: 2px solid #9EC5CB;
+      }
+      .rz-class-pill.is-p2 {
+        background: #FFE6DF;
+        color: #B8422B;
+        border-color: #F4A896;
+      }
+      .rz-select {
+        min-width: 230px;
+        padding: 10px 16px;
         border-radius: 14px;
         border: 2px solid #CBD5E1;
         font-family: inherit;
-        font-size: 1.02rem;
+        font-size: 1.05rem;
         font-weight: 800;
         color: #2E3440;
         background: #fff;
+        cursor: pointer;
       }
-      .rz-input { min-width: 210px; }
-      .rz-input:focus, .rz-select:focus {
+      .rz-select:focus {
         outline: none;
         border-color: #3C7A89;
       }
@@ -83,12 +151,6 @@
       }
       .rz-checkin-btn:hover:not(:disabled) { transform: translateY(-2px); }
       .rz-checkin-btn:disabled { opacity: 0.65; cursor: default; }
-      .rz-checkin-msg {
-        margin-top: 10px;
-        font-size: 0.98rem;
-        font-weight: 800;
-        color: #166534;
-      }
       .rz-checkin-err {
         margin-top: 8px;
         font-size: 0.95rem;
@@ -155,62 +217,53 @@
       return;
     }
 
-    const state = loadState();
-    const defaultClass = (state.profile && state.profile.className) || (opts.grade === "P.2" ? "2B" : "6D");
-    const defaultNo = (state.profile && state.profile.classNo) || "";
-    const defaultName = (state.profile && state.profile.name) || "";
+    // Strictly lock class & student roster to the quiz's grade (P.2 -> 2B only, P.6 -> 6D only)
+    const targetClass = opts.grade === "P.2" ? "2B" : "6D";
+    const targetGrade = opts.grade === "P.2" ? "P.2" : "P.6";
+    const roster = ROSTERS[targetClass] || [];
 
-    let noOptions = `<option value="">座號</option>`;
-    for (let n = 1; n <= 35; n++) {
-      noOptions += `<option value="${n}" ${String(defaultNo) === String(n) ? "selected" : ""}>No. ${n}</option>`;
-    }
+    const state = loadState();
+    const savedNo = (state.profile && state.profile.className === targetClass) ? state.profile.classNo : "";
+
+    let studentOptions = `<option value="">-- 請選擇班號及英文名 --</option>`;
+    roster.forEach(s => {
+      const selected = String(savedNo) === String(s.no) ? "selected" : "";
+      studentOptions += `<option value="${s.no}|${s.name}" ${selected}>${s.no} ${s.name}</option>`;
+    });
 
     box.className = "rz-checkin-card";
     box.innerHTML = `
-      <div class="rz-checkin-title">🎉 達標了（${score} / ${total}）！選擇班別、座號並輸入英文名領印章：</div>
+      <div class="rz-checkin-title">🎉 達標了（${score} / ${total}）！選擇你的名字領取「GOOD JOB!」印章：</div>
       <div class="rz-checkin-row">
-        <select id="rzClassSelect" class="rz-select" aria-label="Class">
-          <option value="2B" ${defaultClass === "2B" ? "selected" : ""}>2B (P.2)</option>
-          <option value="6D" ${defaultClass === "6D" ? "selected" : ""}>6D (P.6)</option>
-        </select>
-        <select id="rzNoSelect" class="rz-select" aria-label="Class Number">${noOptions}</select>
-        <input id="rzNameInput" class="rz-input" type="text" maxlength="30" placeholder="英文名 (English Name)" value="${defaultName.replace(/"/g, "&quot;")}" />
+        <span class="rz-class-pill ${targetGrade === "P.2" ? "is-p2" : ""}">${targetClass} (${targetGrade})</span>
+        <select id="rzStudentSelect" class="rz-select" aria-label="Student Name">${studentOptions}</select>
         <button id="rzCheckinBtn" class="rz-checkin-btn" type="button">簽到領印章 ✅</button>
       </div>
       <div id="rzCheckinFeedback"></div>
     `;
 
     document.getElementById("rzCheckinBtn").addEventListener("click", async function () {
-      const cls = document.getElementById("rzClassSelect").value;
-      const classNo = document.getElementById("rzNoSelect").value;
-      const name = document.getElementById("rzNameInput").value.trim();
+      const val = document.getElementById("rzStudentSelect").value;
       const fb = document.getElementById("rzCheckinFeedback");
       const btn = document.getElementById("rzCheckinBtn");
 
-      if (!classNo) {
+      if (!val) {
         fb.className = "rz-checkin-err";
-        fb.textContent = "請先選擇你的座號喔！";
-        document.getElementById("rzNoSelect").focus();
+        fb.textContent = "請先選擇你的班號及英文名喔！";
+        document.getElementById("rzStudentSelect").focus();
         return;
       }
 
-      if (!name) {
-        fb.className = "rz-checkin-err";
-        fb.textContent = "請先輸入你的英文名喔！";
-        document.getElementById("rzNameInput").focus();
-        return;
-      }
-
+      const [classNo, name] = val.split("|");
       btn.disabled = true;
       btn.textContent = "記錄中...";
 
-      const grade = cls === "2B" ? "P.2" : "P.6";
       const current = loadState();
-      current.profile = { className: cls, classNo: classNo, grade: grade, name: name };
+      current.profile = { className: targetClass, classNo: classNo, grade: targetGrade, name: name };
       current.completed[opts.unitId] = {
-        className: cls,
+        className: targetClass,
         classNo: classNo,
-        grade: grade,
+        grade: targetGrade,
         score: score,
         total: total,
         date: new Date().toISOString().slice(0, 10)
@@ -224,9 +277,9 @@
             mode: "no-cors",
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify({
-              className: cls,
+              className: targetClass,
               classNo: classNo,
-              grade: grade,
+              grade: targetGrade,
               name: name,
               unitId: opts.unitId,
               unitTitle: opts.unitTitle,
@@ -241,9 +294,9 @@
       box.className = "rz-checkin-card rz-done";
       box.innerHTML = `
         <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap;">
-          <div style="transform:rotate(-8deg);">${buildStampSvg(grade === "P.2" ? "#D9483B" : "#1E6F7D")}</div>
+          <div style="transform:rotate(-8deg);">${buildStampSvg(targetGrade === "P.2" ? "#D9483B" : "#1E6F7D")}</div>
           <div style="text-align:left;">
-            <div class="rz-checkin-title" style="color:#14532D; margin-bottom:4px;">✅ ${cls} (${classNo}) ${name} 簽到成功！</div>
+            <div class="rz-checkin-title" style="color:#14532D; margin-bottom:4px;">✅ ${targetClass} (${classNo}) ${name} 簽到成功！</div>
             <div style="font-weight:800; color:#166534;">已獲得本單元印章，回 🏠 Revision Zone 卡片右上角就能看到囉！</div>
           </div>
         </div>
