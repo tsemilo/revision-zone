@@ -964,7 +964,7 @@
       if (answeredCurrent) return;
       answeredCurrent = true;
       const q = activeQuiz[currentIdx];
-      results[currentIdx] = true;
+      results[currentIdx] = false;
 
       if (q.type === "choice") {
         const slot = document.getElementById("blankSlot");
@@ -980,15 +980,16 @@
           if (b.dataset.target === "true") b.classList.add("word-correct");
         });
       }
-      showFeedback(true, `答案：${q.answer || q.answerDisplay}。${q.explain}`, true);
+      showFeedback(false, `答案是 ${q.answer || q.answerDisplay}。${q.explain}`, true, "💡 揭曉答案（本題不計分）：");
     }
 
-    function showFeedback(isOk, explain, skippedConfetti = false) {
+    function showFeedback(isOk, explain, skippedConfetti = false, customPrefix = "") {
       renderDots();
       const box = document.getElementById("feedbackBox");
       const text = document.getElementById("feedbackText");
       box.className = `feedback-box ${isOk ? "feedback-ok" : "feedback-bad"}`;
-      text.textContent = (isOk ? "✅ 答對了！" : "❌ 再看一次提示：") + explain;
+      const prefix = customPrefix || (isOk ? "✅ 答對了！" : "❌ 再看一次提示：");
+      text.textContent = prefix + explain;
       document.getElementById("btnNext").classList.remove("hidden");
       document.getElementById("btnReveal").classList.add("hidden");
 
